@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "schemaversion_major": 2,
+    "schemaversion_minor": 0,
+    "schemaversion_patch": 0,
+    "Title": "Mars Curve + UFO Stable Base",
+    "Description": "Stable base file with spline and UFO body, no follow script",
+    "LastEditingProgram": "",
+    "LastEditedWhen": "Spring 2026"
+  },
+
+  "IncludeSims": [
+    "Compute_Server/packages/BaseSims/SolarSystem.simconf",
+    "Compute_Server/packages/BaseSims/SolarSystem_InertialFrames.simconf"
+  ],
+
+  "SystemManager": {
+    "Systems": [
+      {
+        "Nametag": "LineDrawerTestPy",
+        "Source": "Local/Repos/SpaceCRAFT-ChristianSavino/IssPybound.py",
+        "Type": "Python",
+        "Active": true,
+        "Frequency": 20.0,
+        "Inst_Parameters": {
+          "MARS": [ "EntityRef", "Mars" ],
+          "LoopFreqHz": 60
+        }
+      }
+    ],
+    "Taskflows": []
+  },
+
+  "DataManager": {
+    "SimEntity": {
+      "Time": {
+        "UseCurrentTime": false,
+        "Timescale": 1.0,
+        "StartDateTAI": [ "timestamp", "2025-01-12T23:54:49.000000Z" ]
+      },
+      "CelestialObjects": {},
+      "GraphicsFrame": [ "EntityRef", "Mars" ]
+    },
+
+    "entities": [
+      {
+        "#Required": {
+          "Name": "PilotPawn",
+          "Type": "Pawn",
+          "Systems": []
+        },
+        "#Pawn": {
+          "BP_Path": "/Game/SpaceCraft_UI/FlatScreen/UIP2D_Orbit.UIP2D_Orbit_C",
+          "Role_Name": "UFO Pilot",
+          "Is_Possessed": false,
+          "Username": "(No User)",
+          "GraphicsFrame": [ "EntityRef", "Mars" ],
+          "Gadgets": {
+            "0": {
+              "Name": "Time",
+              "Static": true,
+              "WidgetClass": "WidgetBlueprint'/Game/SpaceCraft_UI/FlatScreen/TimeManagement.TimeManagement'",
+              "IconTexture": "Texture2D'/Game/BuilderTools/WidgetImages/MainMenu/MSTV_MMIcon_Simulate.MSTV_MMIcon_Simulate'",
+              "Slot": "TopLeft"
+            },
+            "1": {
+              "Name": "Camera",
+              "Static": true,
+              "WidgetClass": "WidgetBlueprint'/Game/SpaceCraft_UI/FlatScreen/W_CameraControl_Physical.W_CameraControl_Physical'",
+              "IconTexture": "Texture2D'/Game/SpaceCraft_UI/FlatScreen/CameraIcon_white.CameraIcon_white'",
+              "Slot": "TopRight"
+            },
+            "2": {
+              "Name": "Outliner",
+              "Static": true,
+              "WidgetClass": "WidgetBlueprint'/Game/SpaceCRAFT_2_UI/InSim/Gadgets/W_SimOutliner_Tab.W_SimOutliner_Tab'",
+              "IconTexture": "Texture2D'/Game/SpaceCraft_UI/Icons/GoogleMaterial/list.list'",
+              "Slot": "Left"
+            }
+          }
+        },
+
+        "Dynamics": {
+          "PropagationType": "Clientside_PawnControl",
+          "InterpolationType": "Interp1stOrder",
+          "IsRebaseCenter": true,
+          "GenerateCollider": false,
+          "Mass": 1,
+          "ResidentFrame": [ "EntityRef", "Mars" ]
+        },
+
+        "Graphics": {
+          "Scale": 1,
+          "RenderFar": true
+        },
+
+        "Location": [ "doubleV3", 399795.4, 3012648.6, 1512244.6 ],
+        "Rotation": [ "doubleV4", 0.0, 0.0, 0.0, 1.0 ],
+        "Velocity": [ "doubleV3", 0.0, 0.0, 0.0 ],
+        "AngVelocity": [ "doubleV3", 0.0, 0.0, 0.0 ],
+        "Acceleration": [ "doubleV3", 0.0, 0.0, 0.0 ],
+        "AngAcceleration": [ "doubleV3", 0.0, 0.0, 0.0 ],
+
+        "TransitionGraphicsFrame": true,
+        "ConstrainZAxisToPlanet": true,
+        "NoClip": true
+      },
+
+      {
+        "#Required": {
+          "Name": "UFOBody",
+          "Systems": [],
+          "Type": "BP"
+        },
+        "#BP": {
+          "BP_Path": "/Game/StaticMeshes/Vehicles/Misc/E_UFO.E_UFO_C"
+        },
+
+        "Dynamics": {
+          "Mass": 700.0,
+          "Propagator": "Custom",
+          "ResidentFrame": [ "EntityRef", "Mars" ]
+        },
+
+        "Graphics": {
+          "RenderFar": true,
+          "Scale": 1.0
+        },
+
+        "Location": [ "doubleV3", 399805.4, 3012648.6, 1512242.6 ],
+        "Rotation": [ "doubleV4", 0.0, 0.0, 0.0, 1.0 ],
+        "Velocity": [ "doubleV3", 0.0, 0.0, 0.0 ],
+        "Acceleration": [ "doubleV3", 0.0, 0.0, 0.0 ],
+        "AngVelocity": [ "doubleV3", 0.0, 0.0, 0.0 ],
+        "AngAcceleration": [ "doubleV3", 0.0, 0.0, 0.0 ]
+      }
+    ]
+  }
+}
